@@ -508,14 +508,26 @@ $data = mysqli_fetch_assoc($result);
 
           <div class="mb-3">
             <label class="form-label">Courses</label>
+
             <select name="subject" class="form-control" required>
-              <option value="" disabled selected>Select course</option>
-              <option value="Management">Management</option>
-              <option value="Engineering">Engineering</option>
-              <option value="Medical">Medical</option>
-              <option value="Dental">Dental</option>
-              <option value="Commerce">Commerce</option>
-              <option value="Law">Law</option>
+              <option value="" disabled selected>Select Course</option>
+
+              <?php
+              include_once __DIR__ . '/../connection.php';
+
+              $course_qry = mysqli_query($conn, "SELECT id, name FROM courses ORDER BY name ASC");
+
+              if ($course_qry && mysqli_num_rows($course_qry) > 0) {
+                while ($course_row = mysqli_fetch_assoc($course_qry)) {
+                  $course_name = htmlspecialchars($course_row['name']);
+                  $course_id = $course_row['id'];
+
+                  echo "<option value='{$course_name}' data-id='{$course_id}'>{$course_name}</option>";
+                }
+              }
+              ?>
+
+              <option value="Others">Others</option>
             </select>
           </div>
 
