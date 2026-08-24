@@ -1,6 +1,6 @@
 <?php
 include 'include/header.php';
-include "connection.php";
+include "config/connection.php";
 ?>
 
 <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
@@ -458,7 +458,7 @@ include "connection.php";
                 <option value="" disabled selected>Select Course</option>
 
                 <?php
-                include_once __DIR__ . '/../connection.php';
+                include_once __DIR__ . "/config/connection.php";
 
                 $course_qry = mysqli_query($conn, "SELECT id, name FROM courses ORDER BY name ASC");
 

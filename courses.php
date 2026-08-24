@@ -1,6 +1,6 @@
 <?php 
 include 'include/header.php'; 
-include "connection.php";
+include "config/connection.php";
 $sql_courses = "SELECT * FROM courses ORDER BY id DESC";
 $result_courses = mysqli_query($conn, $sql_courses);
 ?>

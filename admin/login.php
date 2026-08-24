@@ -2,7 +2,7 @@
 session_start();
 ob_start(); // Prevent header already sent error
 
-include "../connection.php";
+include "../config/connection.php";
 ?>
 <!doctype html>
 <html lang="en">
@@ -10,9 +10,9 @@ include "../connection.php";
 <head>
 
     <meta charset="utf-8" />
-    <title>Login | P.S. Degree COllege - Admin & Dashboard</title>
+    <title>Login | Higher Education Academy - Admin & Dashboard</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Admin & Dashboard" name="description" />
     <meta content="Themesbrand" name="author" />
     <!-- App favicon -->
     <link rel="shortcut icon" href="../t9logo.png">
@@ -77,10 +77,10 @@ include "../connection.php";
                                         </div>
                                     </div>
                                     <!-- end col -->
-                                    <!-- <div class="col-sm-6 text-end">
-                                        <a href="auth-recoverpw.html" class="text-muted font-size-13"><i
+                                    <div class="col-sm-6 text-end">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" class="text-muted font-size-13"><i
                                                 class="mdi mdi-lock"></i> Forgot your password?</a>
-                                    </div> -->
+                                    </div>
                                     <!-- end col -->
                                 </div>
                                 <!-- end row -->
@@ -130,7 +130,74 @@ include "../connection.php";
         <!-- End Log In page -->
     </div>
 
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="" method="post">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="forgotPasswordModalLabel">Forgot Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Enter your Admin Email Address</label>
+                            <input type="email" class="form-control" name="reset_email" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" name="send_otp" class="btn btn-primary">Send OTP</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
+    <!-- Verify OTP Modal -->
+    <div class="modal fade" id="verifyOtpModal" tabindex="-1" aria-labelledby="verifyOtpModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="" method="post">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="verifyOtpModalLabel">Verify OTP</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Enter OTP sent to your email</label>
+                            <input type="text" class="form-control" name="entered_otp" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" name="verify_otp" class="btn btn-primary">Verify OTP</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-labelledby="resetPasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="" method="post">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="resetPasswordModalLabel">Set New Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" name="new_password" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" name="reset_password" class="btn btn-primary">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <!-- JAVASCRIPT -->
     <script src="assets/libs/jquery/jquery.min.js"></script>
@@ -152,16 +219,84 @@ if (isset($_POST['save'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    $qry = "SELECT * FROM `adminregisteer` WHERE `email`='$username' AND `password`='$password'";
-    $run = mysqli_query($conn, $qry);
+    $stmt = mysqli_prepare($conn, "SELECT * FROM adminregisteer WHERE email = ? OR user_name = ?");
+    mysqli_stmt_bind_param($stmt, "ss", $username, $username);
+    mysqli_stmt_execute($stmt);
 
-    if (mysqli_num_rows($run) > 0) {
-        $data = mysqli_fetch_array($run);
-        $_SESSION['user_id'] = $data['id'];
-        echo "<script>alert('Login Successful!');window.location.href='index.php';</script>";
-        exit;
+    $result = mysqli_stmt_get_result($stmt);
+
+    if ($data = mysqli_fetch_assoc($result)) {
+        if (password_verify($password, $data['password'])) {
+            $_SESSION['user_id'] = $data['id'];
+
+            header("Location: index.php");
+            exit;
+        } else {
+            echo "<script>alert('Invalid password');</script>";
+        }
     } else {
         echo "<script>alert('User not found');</script>";
+    }
+}
+
+// Forgot Password - Send OTP
+if (isset($_POST['send_otp'])) {
+    $email = $_POST['reset_email'];
+    $stmt = mysqli_prepare($conn, "SELECT * FROM adminregisteer WHERE email = ?");
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    mysqli_stmt_execute($stmt);
+    $res = mysqli_stmt_get_result($stmt);
+    if (mysqli_fetch_assoc($res)) {
+        $otp = rand(100000, 999999);
+        $_SESSION['reset_otp'] = $otp;
+        $_SESSION['reset_email'] = $email;
+        
+        $subject = "Admin Password Reset OTP";
+        $message = "Your OTP for password reset is: " . $otp;
+        $headers = "From: jatinkanha1@gmail.com";
+        
+        mail($email, $subject, $message, $headers);
+        
+        echo "<script>
+            $(document).ready(function() {
+                var verifyModal = new bootstrap.Modal(document.getElementById('verifyOtpModal'));
+                verifyModal.show();
+            });
+        </script>";
+    } else {
+        echo "<script>alert('Email not found in our records.');</script>";
+    }
+}
+
+// Forgot Password - Verify OTP
+if (isset($_POST['verify_otp'])) {
+    $entered_otp = $_POST['entered_otp'];
+    if (isset($_SESSION['reset_otp']) && $entered_otp == $_SESSION['reset_otp']) {
+        echo "<script>
+            $(document).ready(function() {
+                var resetModal = new bootstrap.Modal(document.getElementById('resetPasswordModal'));
+                resetModal.show();
+            });
+        </script>";
+    } else {
+        echo "<script>alert('Invalid OTP. Please try again.');</script>";
+    }
+}
+
+// Forgot Password - Set New Password
+if (isset($_POST['reset_password'])) {
+    if (isset($_SESSION['reset_email'])) {
+        $new_password = password_hash($_POST['new_password'], PASSWORD_DEFAULT);
+        $email = $_SESSION['reset_email'];
+        
+        $stmt = mysqli_prepare($conn, "UPDATE adminregisteer SET password = ? WHERE email = ?");
+        mysqli_stmt_bind_param($stmt, "ss", $new_password, $email);
+        mysqli_stmt_execute($stmt);
+        
+        unset($_SESSION['reset_otp']);
+        unset($_SESSION['reset_email']);
+        
+        echo "<script>alert('Password reset successfully! You can now login.'); window.location.href='login.php';</script>";
     }
 }
 

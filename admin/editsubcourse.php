@@ -1,5 +1,5 @@
 <?php
-include "../connection.php";
+include "../config/connection.php";
 include "include/header.php";
 $id = $_GET['id'];
 $q = "SELECT * FROM `subcourse` WHERE id='$id'";

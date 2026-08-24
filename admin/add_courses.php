@@ -1,6 +1,5 @@
 <?php
 include "include/header.php";
-include "../connection.php";
 
 if (isset($_POST['upload'])) {
     $activities_name = mysqli_real_escape_string($conn, $_POST['actvities_name']);

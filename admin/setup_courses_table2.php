@@ -1,5 +1,5 @@
 <?php
-include "d:/xampp/htdocs/Personal-project/Education/connection.php";
+include "../config/connection.php";
 
 $sql = "ALTER TABLE courses 
     ADD COLUMN course_overview TEXT NULL,

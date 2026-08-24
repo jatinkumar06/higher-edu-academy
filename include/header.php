@@ -2,9 +2,7 @@
 <html lang="en">
 
 
-<!-- Mirrored from themewagon.github.io/Mentor/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 21 Jan 2026 05:19:01 GMT -->
-<!-- Added by HTTrack -->
-<meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
 
 <head>
   <meta charset="utf-8">
@@ -32,14 +30,6 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Mentor
-  * Template URL: https://bootstrapmade.com/mentor-free-education-bootstrap-theme/
-  * Updated: Aug 07 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
   <style>
     #coursetitle {
       text-align: center;
@@ -258,7 +248,7 @@
             <a href="about1.php" class="<?= ($currentPage == 'about1.php') ? 'active' : ''; ?>">About</a>
           </li>
           <li>
-            <a href="certificate.php" class="<?= ($currentPage == 'certificate.php') ? 'active' : ''; ?>" target="_blank">
+            <a href="certificate.php" class="<?= ($currentPage == 'certificate.php') ? 'active' : ''; ?>">
               Certification
             </a>
           </li>
@@ -267,7 +257,7 @@
             <a href="#"><span>Courses</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <?php
-              include_once __DIR__ . '/../connection.php';
+              include_once __DIR__ . "/../config/connection.php";
               $course_qry = mysqli_query($conn, "SELECT id, name FROM courses ORDER BY name ASC");
               if ($course_qry && mysqli_num_rows($course_qry) > 0) {
                 while ($course_row = mysqli_fetch_assoc($course_qry)) {

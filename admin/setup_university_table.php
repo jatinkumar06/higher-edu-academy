@@ -1,5 +1,5 @@
 <?php
-include "d:/xampp/htdocs/Personal-project/Education/connection.php";
+include "../config/connection.php";
 
 $sql = "ALTER TABLE university ADD COLUMN logo VARCHAR(255) NULL;";
 

@@ -1,5 +1,5 @@
 <?php include "include/header.php";
-include "../connection.php";
+include "../config/connection.php";
 ?>
 
 <!-- MAIN CONTENT WRAPPER -->

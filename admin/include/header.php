@@ -1,11 +1,11 @@
 <?php
 session_start();
-include "../connection.php";
+include "../config/connection.php";
 $ID = $_SESSION['user_id'];
 $qry = "SELECT * FROM `adminregisteer` WHERE id=$ID";
 $run = mysqli_query($conn, $qry);
 $fetch = mysqli_fetch_array($run);
-$username = $fetch['name'];
+$username = $fetch['user_name'];
 
 // Fetch unread enquiries count
 $unread_enquiry_qry = "SELECT COUNT(*) as unread_count FROM contact WHERE courses IS NOT NULL AND courses <> '' AND status = 0";
@@ -67,7 +67,6 @@ $total_unread_count = $unread_enquiry_count + $unread_contact_count;
         <header id="page-topbar">
             <div class="navbar-header">
                 <div class="d-flex">
-                    <!-- LOGO -->
                     <div class="navbar-brand-box">
                         <a href="index.html" class="logo logo-dark">
                             <span class="logo-sm">
@@ -80,12 +79,7 @@ $total_unread_count = $unread_enquiry_count + $unread_contact_count;
 
                         <a href="#" class="logo logo-light">
                             <img src="../images/logo.jpeg" alt="" style="max-height: 60px; border-radius: 50%; ">
-                            <!-- <span class="logo-sm">
-                                <img src="../pscollegelogo.png" alt="" height="22">
-                            </span> -->
-                            <!-- <span class="logo-lg">
-                                <img src="../pscollegelogo.png" alt="" height="17">
-                            </span> -->
+                          
                         </a>
                     </div>
 
@@ -100,7 +94,6 @@ $total_unread_count = $unread_enquiry_count + $unread_contact_count;
 
 
 
-                <!-- Notifications -->
                 <div class="dropdown d-inline-block">
                     <a href="index.php" class="btn header-item noti-icon waves-effect" style="position: relative;" title="Notifications Dashboard">
                         <i class="fa-solid fa-bell fs-4 d-inline-block"></i>
@@ -110,28 +103,19 @@ $total_unread_count = $unread_enquiry_count + $unread_contact_count;
                     </a>
                 </div>
 
-                <!-- User -->
+                
                 <div class="dropdown d-inline-block">
                     <button type="button" class="btn header-item waves-effect user-step" id="page-header-user-dropdown"
                         data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="fa-solid fa-user fs-3 d-inline-block"></i>
 
-                        <!-- <img class="rounded-circle header-profile-user" src="assets/images/users/user-1.jpg"
-                                alt="Header Avatar"> -->
+                    
                         <span class="d-none d-xl-inline-block ms-1"><?php echo $username; ?></span>
                         <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
                     </button>
                     <form action="" method="post">
                         <div class="dropdown-menu dropdown-menu-end">
-                            <!-- item-->
-                            <!-- <a class="dropdown-item" href="#"><i class="dripicons-user d-inline-block text-muted me-2"></i>
-                                Profile</a> -->
-                            <!-- <a class="dropdown-item" href="#"><i class="dripicons-wallet d-inline-block text-muted me-2"></i> My
-                                Wallet</a>
-                            <a class="dropdown-item d-block" href="#"><i
-                                    class="dripicons-gear d-inline-block text-muted me-2"></i> Settings</a>
-                            <a class="dropdown-item" href="#"><i class="dripicons-lock d-inline-block text-muted me-2"></i> Lock
-                                screen</a> -->
+                   
                             <div class="dropdown"></div>
                             <a class="dropdown-item" href="logout.php" name="logout" type="submit"><i class="dripicons-exit d-inline-block text-muted me-2"></i>
                                 Logout</a>
@@ -140,11 +124,7 @@ $total_unread_count = $unread_enquiry_count + $unread_contact_count;
 
                 </div>
 
-                <!-- <div class="dropdown d-inline-block">
-                        <button type="button" class="btn header-item noti-icon right-bar-toggle waves-effect">
-                            <i class="mdi mdi-spin mdi-cog"></i>
-                        </button>
-                    </div> -->
+                
 
             </div>
     </div>

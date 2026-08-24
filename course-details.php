@@ -1,6 +1,6 @@
 <?php 
 include 'include/header.php'; 
-include 'connection.php';
+include "config/connection.php";
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $query = "SELECT * FROM courses WHERE id = $id";

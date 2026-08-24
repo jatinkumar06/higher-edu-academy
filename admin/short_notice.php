@@ -1,6 +1,5 @@
 <?php
 include 'include/header.php';
-include "connect.php"; // Database connection
 
 // Fetch the current short notice (assuming we want just one active notice or the latest one)
 $notice_text = "";

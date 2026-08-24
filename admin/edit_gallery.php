@@ -1,5 +1,5 @@
 <?php 
-include "../connection.php"; 
+include "../config/connection.php"; 
 include "include/header.php"; 
 $ID=$_GET['id'];
 $querry="SELECT * FROM `images` WHERE id='$ID'";

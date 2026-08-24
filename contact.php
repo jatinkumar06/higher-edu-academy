@@ -161,7 +161,7 @@ include 'include/header.php'; ?>
 
     </div>
     <?php
-    include "connection.php";
+    include "config/connection.php";
 
     if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['submit'])) {
       // echo "✅<script>alert('Message sent successfully!');</script>";
