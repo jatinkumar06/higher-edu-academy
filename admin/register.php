@@ -1,5 +1,5 @@
 <?php
-include "../connection.php";
+include "../config/connection.php";
 ob_start();
 ?>
 <!doctype html>
@@ -11,7 +11,7 @@ ob_start();
 <head>
 
     <meta charset="utf-8" />
-    <title>Register | Amezia - Admin & Dashboard</title>
+    <title>Register | Higher Education Academy - Admin & Dashboard</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
     <meta content="Themesbrand" name="author" />
@@ -138,9 +138,9 @@ ob_start();
 if(isset($_POST['save'])){
     $username=$_POST['username'];
     $email=$_POST['email'];
-    $password=$_POST['password'];
-    $qry="INSERT INTO `adminregisteer`( `name`, `email`, `password`) VALUES ('$username','$email','$password')";
-    $run=mysqli_query($conn,$qry);
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $qry = "INSERT INTO `adminregisteer` (`user_name`, `email`, `password`) VALUES ('$username', '$email', '$password')";
+    $run = mysqli_query($conn, $qry);
     if($run){
         // 
         echo"<script>alert('Register Successful!');window.location.href='login.php';</script>";

@@ -1,5 +1,5 @@
 <?php
-include "../connection.php";
+include "../config/connection.php";
 $id = $_GET['id'];
 $deletequery = "DELETE FROM courses WHERE id=$id";
 $query = mysqli_query($conn, $deletequery);

@@ -1,6 +1,6 @@
 <?php
 include "include/header.php";
-include "../connection.php";
+include "../config/connection.php";
 $ID = $_GET['id'];
 $q="SELECT * FROM `activities` WHERE id='$ID'";
 $result=mysqli_query($conn,$q);

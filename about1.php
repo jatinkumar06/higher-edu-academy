@@ -376,7 +376,7 @@
 
                 </form>
                 <?php
-                include "connection.php";
+                include "config/connection.php";
 
                 if (isset($_POST['submit_contact'])) {
 

@@ -1,5 +1,5 @@
 <?php
-include "connection.php";
+include "config/connection.php";
 include "include/header.php";
 
 $id = intval($_GET['id']);
@@ -513,7 +513,7 @@ $data = mysqli_fetch_assoc($result);
               <option value="" disabled selected>Select Course</option>
 
               <?php
-              include_once __DIR__ . '/../connection.php';
+              include_once __DIR__ . "/config/connection.php";
 
               $course_qry = mysqli_query($conn, "SELECT id, name FROM courses ORDER BY name ASC");
 

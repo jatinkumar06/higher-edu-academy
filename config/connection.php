@@ -1,9 +1,9 @@
 <?php
 // $conn = mysqli_connect(
-//     "sql306.infinityfree.com",
-//     "if0_41013863",
-//     "Jatin826080",
-//     "if0_41013863_education"
+//     "localhost",
+//     "u869521967_education",
+//     "Education@2027",
+//     "u869521967_education"
 // );
 
 $conn = mysqli_connect(

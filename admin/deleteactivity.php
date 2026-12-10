@@ -1,6 +1,6 @@
 <?php
 $ID = $_GET['id'];
-include "../connection.php";
+include "../config/connection.php";
 $q="DELETE FROM `activities` WHERE id='$ID'";
 $result=mysqli_query($conn,$q);
 if($result){

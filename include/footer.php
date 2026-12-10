@@ -58,7 +58,7 @@
         <h4 style="color: black;">Our Courses</h4>
         <ul>
           <?php
-          include_once __DIR__ . '/../connection.php';
+          include_once __DIR__ . "/../config/connection.php";
           $footer_course_qry = mysqli_query($conn, "SELECT id, name FROM courses ORDER BY name ASC");
           if ($footer_course_qry && mysqli_num_rows($footer_course_qry) > 0) {
             while ($footer_course_row = mysqli_fetch_assoc($footer_course_qry)) {

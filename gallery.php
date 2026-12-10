@@ -1,6 +1,6 @@
 <?php
 include 'include/header.php';
-include "connection.php";
+include "config/connection.php";
 ?>
 <!-- <h1>Gallery</h1> -->
 <div class="page-title about-banner d-flex align-items-center" data-aos="fade">

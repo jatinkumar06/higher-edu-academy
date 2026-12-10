@@ -1,6 +1,6 @@
 <?php
 ob_start(); // Prevent header already sent errors
-include "../connection.php";
+include "../config/connection.php";
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_notice'])) {
     $notice_text = trim($_POST['notice_text']);

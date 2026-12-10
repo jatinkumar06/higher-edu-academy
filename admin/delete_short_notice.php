@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "connect.php"; // Database connection
+include "../config/connection.php"; // Database connection
 
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
