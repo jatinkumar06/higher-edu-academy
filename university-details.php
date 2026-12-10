@@ -664,11 +664,11 @@ $data = mysqli_fetch_assoc($result);
 
 <!-- FLOATING WHATSAPP -->
 <a
-  href="https://wa.me/919040029440"
+  href="https://wa.me/919861953662?text=Hello! I would like to know more about <?php echo urlencode($data['university_name']); ?>."
   target="_blank"
   rel="noopener noreferrer"
   class="wa-float"
-  aria-label="Chat on WhatsApp — +91 9040029440">
+  aria-label="Chat on WhatsApp — +91 98619 53662">
   <div class="wa-float__btn">
     <svg width="30" height="30" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
       <path fill="#fff" d="M16 3C9.373 3 4 8.373 4 15c0 2.385.67 4.61 1.832 6.505L4 29l7.697-1.812A11.93 11.93 0 0 0 16 28c6.627 0 12-5.373 12-12S22.627 3 16 3Z" />
@@ -676,7 +676,7 @@ $data = mysqli_fetch_assoc($result);
       <path fill="#fff" d="M12.26 11.5c-.19-.44-.39-.45-.57-.46l-.49-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.74 2.78 4.28 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.49-.61 1.7-1.2.21-.58.21-1.08.15-1.19-.07-.1-.24-.17-.5-.3-.26-.13-1.52-.75-1.76-.84-.23-.09-.4-.13-.57.13-.17.26-.65.84-.8 1.01-.15.17-.3.19-.56.06-.26-.13-1.1-.41-2.1-1.3-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.46.13-.15.17-.26.26-.44.09-.17.04-.32-.02-.45-.06-.12-.56-1.36-.77-1.86Z" />
     </svg>
   </div>
-  <span class="wa-float__label">+91 9040029440</span>
+  <span class="wa-float__label">+91 98619 53662</span>
 </a>
 
 <?php include "include/footer.php"; ?>
